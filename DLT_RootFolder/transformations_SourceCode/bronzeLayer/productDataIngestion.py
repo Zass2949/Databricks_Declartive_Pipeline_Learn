@@ -5,7 +5,7 @@ import dlt
 product_rules={
   "IDchecker":"product_id > 0",
   "productName":"product_name is not null and product_name != '' and product_name NOT RLIKE '^[0-9]+$'",
-  "priceChecker":"product_price is not null and product_price !=''"
+  "priceChecker":"product_price > 0"
 }
 
 #Product Data Ingestion
