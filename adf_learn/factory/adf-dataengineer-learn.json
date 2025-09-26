@@ -1,0 +1,9 @@
+{
+	"name": "adf-dataengineer-learn",
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "f8ae9ad5-d57c-44dc-8294-ea96a4bd734c",
+		"tenantId": "fbec4c90-7373-4af3-96ee-5fb2a29c7aaf"
+	}
+}
