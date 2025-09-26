@@ -69,7 +69,7 @@ dlt.create_auto_cdc_flow(
   target = "silver_flight",
   source = "transFlights",
   keys = ["flight_id"],
-  sequence_by = col("flight_id"),
+  sequence_by = col("ModifiedDate"),
   stored_as_scd_type = 1
 )
 
@@ -97,7 +97,7 @@ dlt.create_auto_cdc_flow(
   target = "silver_customers",
   source = "transCustomers",
   keys = ["passenger_id"],
-  sequence_by = col("passenger_id"),
+  sequence_by = col("ModifiedDate"),
   stored_as_scd_type = 1
 )
 
@@ -125,7 +125,7 @@ dlt.create_auto_cdc_flow(
   target = "silver_airports",
   source = "transAirports",
   keys = ["airport_id"],
-  sequence_by = col("airport_id"),
+  sequence_by = col("ModifiedDate"),
   stored_as_scd_type = 1
 )
 
