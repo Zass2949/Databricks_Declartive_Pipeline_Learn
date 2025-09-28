@@ -11,13 +11,13 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'adls_linkedService'"
 		},
-		"adls_linkedService_properties_typeProperties_url": {
-			"type": "string",
-			"defaultValue": "https://sadataengineerlearn.dfs.core.windows.net/"
-		},
 		"HttpServer1_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://raw.githubusercontent.com/"
+		},
+		"adls_linkedService_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://sadataengineerlearn.dfs.core.windows.net/"
 		},
 		"containerUri": {
 			"type": "string",
@@ -49,11 +49,11 @@
 					"adls_linkedService_accountKey": {
 						"value": "[parameters('adls_linkedService_accountKey')]"
 					},
-					"adls_linkedService_properties_typeProperties_url": {
-						"value": "[parameters('adls_linkedService_properties_typeProperties_url')]"
-					},
 					"HttpServer1_properties_typeProperties_url": {
 						"value": "[parameters('HttpServer1_properties_typeProperties_url')]"
+					},
+					"adls_linkedService_properties_typeProperties_url": {
+						"value": "[parameters('adls_linkedService_properties_typeProperties_url')]"
 					}
 				}
 			},
