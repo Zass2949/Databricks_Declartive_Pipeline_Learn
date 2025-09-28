@@ -1,0 +1,32 @@
+{
+	"name": "checkFactFiles",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "adls_linkedService",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"paramFilesName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().paramFilesName",
+					"type": "Expression"
+				},
+				"folderPath": "csvFiles",
+				"fileSystem": "destination"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
