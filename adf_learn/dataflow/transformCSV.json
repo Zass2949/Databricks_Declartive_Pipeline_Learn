@@ -1,0 +1,70 @@
+{
+	"name": "transformCSV",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "rptFactFiles_dfSource",
+						"type": "DatasetReference"
+					},
+					"name": "sourceCSV"
+				}
+			],
+			"sinks": [],
+			"transformations": [
+				{
+					"name": "selectData",
+					"description": "select Data"
+				},
+				{
+					"name": "filterRows"
+				},
+				{
+					"name": "split"
+				},
+				{
+					"name": "removeNull"
+				},
+				{
+					"name": "groupBy"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          transaction_id as short,",
+				"          transactional_date as timestamp,",
+				"          product_id as string,",
+				"          customer_id as short,",
+				"          payment as string,",
+				"          credit_card as long,",
+				"          loyalty_card as boolean,",
+				"          cost as double,",
+				"          quantity as short,",
+				"          price as double",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceCSV",
+				"sourceCSV select(mapColumn(",
+				"          transaction_id,",
+				"          transactional_date,",
+				"          product_id,",
+				"          customer_id,",
+				"          payment,",
+				"          price",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectData",
+				"selectData filter(customer_id % 2 != 0) ~> filterRows",
+				"filterRows split(payment=='visa',",
+				"     payment=='mastercard',",
+				"     disjoint: false) ~> split@(visa, masterCard, otherThanVisa)",
+				"split@otherThanVisa derive(payment = coalesce(payment,'N/A')) ~> removeNull",
+				"split@visa aggregate(groupBy(customer_id),",
+				"     product_id = max(product_id)) ~> groupBy"
+			]
+		}
+	}
+}
