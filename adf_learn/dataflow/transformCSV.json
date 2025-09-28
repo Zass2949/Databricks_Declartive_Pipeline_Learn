@@ -12,7 +12,15 @@
 					"name": "sourceCSV"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "sinkData",
+						"type": "DatasetReference"
+					},
+					"name": "destCSV"
+				}
+			],
 			"transformations": [
 				{
 					"name": "selectData",
@@ -29,6 +37,9 @@
 				},
 				{
 					"name": "groupBy"
+				},
+				{
+					"name": "alterRows"
 				}
 			],
 			"scriptLines": [
@@ -63,7 +74,15 @@
 				"     disjoint: false) ~> split@(visa, masterCard, otherThanVisa)",
 				"split@otherThanVisa derive(payment = coalesce(payment,'N/A')) ~> removeNull",
 				"split@visa aggregate(groupBy(customer_id),",
-				"     product_id = max(product_id)) ~> groupBy"
+				"     product_id = max(product_id)) ~> groupBy",
+				"groupBy alterRow(insertIf(1==1)) ~> alterRows",
+				"alterRows sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> destCSV"
 			]
 		}
 	}
