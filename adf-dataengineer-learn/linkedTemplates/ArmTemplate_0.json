@@ -360,6 +360,34 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/checkFilesInDest')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "adls_linkedService",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"folderPath": "csvFiles",
+						"fileSystem": "destination"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/adls_linkedService')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/csv2csv')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
@@ -926,6 +954,7 @@
 								"storeSettings": {
 									"type": "AzureBlobFSReadSettings",
 									"recursive": true,
+									"wildcardFileName": "*",
 									"enablePartitionDiscovery": false
 								},
 								"formatSettings": {
@@ -933,7 +962,7 @@
 								}
 							},
 							"dataset": {
-								"referenceName": "csv_factSalesData",
+								"referenceName": "checkFilesInDest",
 								"type": "DatasetReference",
 								"parameters": {}
 							}
@@ -948,7 +977,7 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/ds_metadata')]",
 				"[concat(variables('factoryId'), '/dataflows/transformCSV')]",
-				"[concat(variables('factoryId'), '/datasets/csv_factSalesData')]",
+				"[concat(variables('factoryId'), '/datasets/checkFilesInDest')]",
 				"[concat(variables('factoryId'), '/datasets/checkFactFiles')]",
 				"[concat(variables('factoryId'), '/datasets/sinkReporting')]"
 			]
