@@ -61,7 +61,7 @@
 				]
 			},
 			{
-				"name": "Delete1",
+				"name": "deleteFiles",
 				"type": "Delete",
 				"dependsOn": [
 					{
