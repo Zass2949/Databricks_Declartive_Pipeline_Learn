@@ -205,7 +205,7 @@
 						}
 					},
 					"dataset": {
-						"referenceName": "csv_factSalesData",
+						"referenceName": "sink_csv",
 						"type": "DatasetReference"
 					}
 				}
