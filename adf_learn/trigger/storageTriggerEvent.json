@@ -1,0 +1,17 @@
+{
+	"name": "storageTriggerEvent",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/source/blobs/csvFiles/Fact_Sales_1.csv",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/b939551c-f3c6-4901-8d93-932205ff037a/resourceGroups/rg-dataengineer-learn/providers/Microsoft.Storage/storageAccounts/sadataengineerlearn",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}
