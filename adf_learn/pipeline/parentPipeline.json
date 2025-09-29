@@ -40,29 +40,6 @@
 					},
 					"waitOnCompletion": true
 				}
-			},
-			{
-				"name": "sendMail",
-				"type": "WebActivity",
-				"dependsOn": [
-					{
-						"activity": "Execute On Selected Pipeline",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"method": "POST"
-				}
 			}
 		],
 		"annotations": []
