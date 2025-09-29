@@ -205,7 +205,7 @@
 						}
 					},
 					"dataset": {
-						"referenceName": "sink_csv",
+						"referenceName": "checkFilesInDest",
 						"type": "DatasetReference"
 					}
 				}
