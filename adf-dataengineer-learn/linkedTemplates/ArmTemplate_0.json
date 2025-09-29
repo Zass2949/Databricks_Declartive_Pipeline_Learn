@@ -18,6 +18,10 @@
 		"adls_linkedService_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://sadataengineerlearn.dfs.core.windows.net/"
+		},
+		"eventBasedTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/b939551c-f3c6-4901-8d93-932205ff037a/resourceGroups/rg-dataengineer-learn/providers/Microsoft.Storage/storageAccounts/sadataengineerlearn"
 		}
 	},
 	"variables": {
@@ -908,6 +912,36 @@
 				"[concat(variables('factoryId'), '/dataflows/transformCSV')]",
 				"[concat(variables('factoryId'), '/datasets/checkFactFiles')]",
 				"[concat(variables('factoryId'), '/datasets/sinkReporting')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/eventBasedTrigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "csv2csv",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "BlobEventsTrigger",
+				"typeProperties": {
+					"blobPathBeginsWith": "/source/blobs/csvFiles/Fact_Sales_1.csv",
+					"ignoreEmptyBlobs": true,
+					"scope": "[parameters('eventBasedTrigger_properties_typeProperties_scope')]",
+					"events": [
+						"Microsoft.Storage.BlobCreated"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/csv2csv')]"
 			]
 		},
 		{
