@@ -61,6 +61,32 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/TriggerSelectFiles')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [],
+				"type": "ScheduleTrigger",
+				"typeProperties": {
+					"recurrence": {
+						"frequency": "Month",
+						"interval": 15,
+						"startTime": "2025-09-29T01:30:00",
+						"endTime": "2025-09-29T01:40:00",
+						"timeZone": "India Standard Time",
+						"schedule": {
+							"monthDays": [
+								29
+							]
+						}
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/api2csv')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -1008,42 +1034,6 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/csv2csv')]",
-				"[concat(variables('factoryId'), '/pipelines/onlySelectedFiles')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/TriggerSelectFiles')]",
-			"type": "Microsoft.DataFactory/factories/triggers",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"runtimeState": "Started",
-				"pipelines": [
-					{
-						"pipelineReference": {
-							"referenceName": "onlySelectedFiles",
-							"type": "PipelineReference"
-						},
-						"parameters": {}
-					}
-				],
-				"type": "ScheduleTrigger",
-				"typeProperties": {
-					"recurrence": {
-						"frequency": "Month",
-						"interval": 15,
-						"startTime": "2025-09-29T01:30:00",
-						"endTime": "2025-09-29T01:40:00",
-						"timeZone": "India Standard Time",
-						"schedule": {
-							"monthDays": [
-								29
-							]
-						}
-					}
-				}
-			},
-			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/onlySelectedFiles')]"
 			]
 		},
