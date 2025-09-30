@@ -11,6 +11,9 @@
 		"ls_sqlDatabase_password": {
 			"value": ""
 		},
+		"ls_RestService_properties_typeProperties_url": {
+			"value": "https://pokeapi.co/api/v2/pokemon"
+		},
 		"ls_adlstorage_properties_typeProperties_url": {
 			"value": "https://sadfprostorage950.dfs.core.windows.net/"
 		},
@@ -28,9 +31,6 @@
 		},
 		"triggerSchedule_properties_SchedulePipeline_parameters_table": {
 			"value": "Orders"
-		},
-		"ls_RestService_properties_typeProperties_url": {
-			"value": "https://pokeapi.co/api/v2/pokemon"
 		}
 	}
 }
