@@ -1,0 +1,44 @@
+{
+	"name": "ds_csvDynamic",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adlstorage",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"p_Container": {
+				"type": "string"
+			},
+			"p_Directory": {
+				"type": "string"
+			},
+			"p_fileName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().p_fileName",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().p_Container",
+					"type": "Expression"
+				},
+				"fileSystem": {
+					"value": "@dataset().p_Container",
+					"type": "Expression"
+				}
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
