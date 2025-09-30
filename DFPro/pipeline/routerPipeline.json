@@ -5,7 +5,14 @@
 			{
 				"name": "Get FilesName From ADLS",
 				"type": "GetMetadata",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "Validation",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 0,
@@ -32,7 +39,7 @@
 				}
 			},
 			{
-				"name": "ForEach1",
+				"name": "forEachFiles",
 				"type": "ForEach",
 				"dependsOn": [
 					{
@@ -220,10 +227,10 @@
 										]
 									},
 									{
-										"value": "trips",
+										"value": "locations",
 										"activities": [
 											{
-												"name": "Copy Trips Data",
+												"name": "Copy location Data",
 												"type": "Copy",
 												"dependsOn": [],
 												"policy": {
@@ -302,6 +309,62 @@
 							}
 						}
 					]
+				}
+			},
+			{
+				"name": "Validation",
+				"type": "Validation",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "ds_csvDynamic",
+						"type": "DatasetReference",
+						"parameters": {
+							"p_Container": "source",
+							"p_Directory": "trigger",
+							"p_fileName": "locations.csv"
+						}
+					},
+					"timeout": "0.12:00:00",
+					"sleep": 10
+				}
+			},
+			{
+				"name": "deleteFiles",
+				"type": "Delete",
+				"dependsOn": [
+					{
+						"activity": "forEachFiles",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "ds_csvDynamic",
+						"type": "DatasetReference",
+						"parameters": {
+							"p_Container": "source",
+							"p_Directory": "trigger",
+							"p_fileName": "locations.csv"
+						}
+					},
+					"enableLogging": false,
+					"storeSettings": {
+						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					}
 				}
 			}
 		],
