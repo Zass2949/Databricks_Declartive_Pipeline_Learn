@@ -28,6 +28,9 @@
 		},
 		"triggerSchedule_properties_SchedulePipeline_parameters_table": {
 			"value": "Orders"
+		},
+		"ls_RestService_properties_typeProperties_url": {
+			"value": "https://pokeapi.co/api/v2/pokemon"
 		}
 	}
 }

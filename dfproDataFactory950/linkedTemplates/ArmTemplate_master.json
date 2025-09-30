@@ -39,6 +39,10 @@
 			"type": "string",
 			"defaultValue": "Orders"
 		},
+		"ls_RestService_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://pokeapi.co/api/v2/pokemon"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -83,6 +87,9 @@
 					},
 					"ls_sqlDatabase_properties_typeProperties_userName": {
 						"value": "[parameters('ls_sqlDatabase_properties_typeProperties_userName')]"
+					},
+					"ls_RestService_properties_typeProperties_url": {
+						"value": "[parameters('ls_RestService_properties_typeProperties_url')]"
 					},
 					"triggerSchedule_properties_SchedulePipeline_parameters_schema": {
 						"value": "[parameters('triggerSchedule_properties_SchedulePipeline_parameters_schema')]"
