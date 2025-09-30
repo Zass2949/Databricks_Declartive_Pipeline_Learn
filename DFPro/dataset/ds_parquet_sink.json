@@ -1,0 +1,20 @@
+{
+	"name": "ds_parquet_sink",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adlstorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "Orders",
+				"fileSystem": "sink"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}
