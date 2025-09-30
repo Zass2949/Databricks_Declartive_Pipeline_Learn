@@ -1,0 +1,9 @@
+{
+	"name": "dfproDataFactory950",
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "0833b0c3-9b01-4e5a-8b60-b70dca687e25",
+		"tenantId": "fbec4c90-7373-4af3-96ee-5fb2a29c7aaf"
+	}
+}
