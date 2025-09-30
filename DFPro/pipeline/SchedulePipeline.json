@@ -71,7 +71,8 @@
 				"defaultValue": "Orders"
 			},
 			"backdate": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "''"
 			}
 		},
 		"annotations": []
