@@ -104,7 +104,7 @@
 							"headers": {},
 							"url": "https://prod-09.northcentralus.logic.azure.com:443/workflows/92f50de3a2d84f1a8eebf27dd593e3d7/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=ErsAYP3kMD1RDjdJR4c3vUbO9h4Rg36mNDjyKO3Qshc",
 							"body": {
-								"value": "{\n    \"pipelineName\" : \"@{pipeline().Pipeline}\",\n    \"dataFactoryName\":\"@{pipeline().DataFactory}\",\n    \"triggerTime\" :\"@{pipeline().TriggerTime}\",\n    \"message\":\"@{activity('Execute Data Ingestion').output.properties.returnValue}\",\n    \"status\" : \"Failed\",\n    \"PipelineRunId\" : \"@{pipeline().RunId}\"\n}",
+								"value": "{\n    \"pipelineName\" : \"**@{pipeline().Pipeline}**\",\n    \"dataFactoryName\":\"**@{pipeline().DataFactory}**\",\n    \"triggerTime\" :\"**@{pipeline().TriggerTime}**\",\n    \"message\" : \"**Will Update Message Soon**\",\n    \"status\" : \"@{concat('<font color=\\\"##FF0000\\\">', '**', activity('Execute Data Ingestion').Status, '**', '</font>')}\",\n    \"PipelineRunId\" : \"**@{pipeline().RunId}**\"\n}",
 								"type": "Expression"
 							}
 						}
@@ -133,7 +133,7 @@
 							"headers": {},
 							"url": "https://prod-09.northcentralus.logic.azure.com:443/workflows/92f50de3a2d84f1a8eebf27dd593e3d7/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=ErsAYP3kMD1RDjdJR4c3vUbO9h4Rg36mNDjyKO3Qshc",
 							"body": {
-								"value": "{\n    \"pipelineName\" : \"@{pipeline().Pipeline}\",\n    \"dataFactoryName\":\"@{pipeline().DataFactory}\",\n    \"triggerTime\" :\"@{pipeline().TriggerTime}\",\n    \"message\" : \"Will Update Message Soon\",\n    \"status\" : \"@{if(equals(activity('Execute Data Ingestion').Status, 'Succeeded'), concat('<font color=\\\"#00FF00\\\">', 'Passed', '</font>'), concat('<font color=\\\"#FF0000\\\">', 'Failed', '</font>'))}\",\n    \"PipelineRunId\" : \"@{pipeline().RunId}\"\n}",
+								"value": "{\n    \"pipelineName\" : \"**@{pipeline().Pipeline}**\",\n    \"dataFactoryName\":\"**@{pipeline().DataFactory}**\",\n    \"triggerTime\" :\"**@{pipeline().TriggerTime}**\",\n    \"message\" : \"**Will Update Message Soon**\",\n    \"status\" : \"@{concat('<font color=\\\"#00FF00\\\">', '**', activity('Execute Data Ingestion').Status, '**', '</font>')}\",\n    \"PipelineRunId\" : \"**@{pipeline().RunId}**\"\n}",
 								"type": "Expression"
 							}
 						}
