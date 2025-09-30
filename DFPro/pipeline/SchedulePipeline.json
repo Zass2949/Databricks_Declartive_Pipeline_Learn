@@ -17,8 +17,18 @@
 					},
 					"waitOnCompletion": true,
 					"parameters": {
-						"schema": "source",
-						"table": "Orders"
+						"schema": {
+							"value": "@pipeline().parameters.schema",
+							"type": "Expression"
+						},
+						"table": {
+							"value": "@pipeline().parameters.table",
+							"type": "Expression"
+						},
+						"backdate": {
+							"value": "@pipeline().parameters.backdate",
+							"type": "Expression"
+						}
 					}
 				}
 			},
@@ -51,6 +61,19 @@
 				}
 			}
 		],
+		"parameters": {
+			"schema": {
+				"type": "string",
+				"defaultValue": "source"
+			},
+			"table": {
+				"type": "string",
+				"defaultValue": "Orders"
+			},
+			"backdate": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }
