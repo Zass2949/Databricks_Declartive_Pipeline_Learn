@@ -30,6 +30,14 @@
 		"ls_sqlDatabase_properties_typeProperties_userName": {
 			"type": "string",
 			"defaultValue": "ajitkumar"
+		},
+		"triggerSchedule_properties_SchedulePipeline_parameters_schema": {
+			"type": "string",
+			"defaultValue": "source"
+		},
+		"triggerSchedule_properties_SchedulePipeline_parameters_table": {
+			"type": "string",
+			"defaultValue": "Orders"
 		}
 	},
 	"variables": {
@@ -541,7 +549,8 @@
 						"defaultValue": "Orders"
 					},
 					"backdate": {
-						"type": "string"
+						"type": "string",
+						"defaultValue": "''"
 					}
 				},
 				"annotations": []
@@ -563,7 +572,10 @@
 							"referenceName": "SchedulePipeline",
 							"type": "PipelineReference"
 						},
-						"parameters": {}
+						"parameters": {
+							"schema": "[parameters('triggerSchedule_properties_SchedulePipeline_parameters_schema')]",
+							"table": "[parameters('triggerSchedule_properties_SchedulePipeline_parameters_table')]"
+						}
 					}
 				],
 				"type": "ScheduleTrigger",

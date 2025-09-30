@@ -23,6 +23,12 @@
 		"ls_sqlDatabase_properties_typeProperties_userName": {
 			"value": "ajitkumar"
 		},
+		"triggerSchedule_properties_SchedulePipeline_parameters_schema": {
+			"value": "source"
+		},
+		"triggerSchedule_properties_SchedulePipeline_parameters_table": {
+			"value": "Orders"
+		},
 		"containerUri": {
 			"value": ""
 		},
