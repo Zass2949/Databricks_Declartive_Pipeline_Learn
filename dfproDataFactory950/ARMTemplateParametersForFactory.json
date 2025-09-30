@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "dfproDataFactory950"
+		},
+		"ls_adlstorage_accountKey": {
+			"value": ""
+		},
+		"ls_sqlDatabase_password": {
+			"value": ""
+		},
+		"ls_adlstorage_properties_typeProperties_url": {
+			"value": "https://sadfprostorage950.dfs.core.windows.net/"
+		},
+		"ls_sqlDatabase_properties_typeProperties_server": {
+			"value": "dfpro-server.database.windows.net"
+		},
+		"ls_sqlDatabase_properties_typeProperties_database": {
+			"value": "dfpro-database"
+		},
+		"ls_sqlDatabase_properties_typeProperties_userName": {
+			"value": "ajitkumar"
+		}
+	}
+}
