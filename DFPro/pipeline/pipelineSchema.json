@@ -114,7 +114,7 @@
 										"p_Container": "sink",
 										"p_Directory": "schema",
 										"p_fileName": {
-											"value": "@item.name",
+											"value": "@item().name",
 											"type": "Expression"
 										}
 									}
