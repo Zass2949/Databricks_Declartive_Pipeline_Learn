@@ -278,6 +278,62 @@
 						}
 					]
 				}
+			},
+			{
+				"name": "Alert Pass",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "ForEachFiles",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": "https://prod-09.northcentralus.logic.azure.com:443/workflows/92f50de3a2d84f1a8eebf27dd593e3d7/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=ErsAYP3kMD1RDjdJR4c3vUbO9h4Rg36mNDjyKO3Qshc",
+					"body": {
+						"value": "{\n    \"pipelineName\" : \"**@{pipeline().Pipeline}**\",\n    \"dataFactoryName\":\"**@{pipeline().DataFactory}**\",\n    \"triggerTime\" :\"**@{pipeline().TriggerTime}**\",\n    \"message\" : \"**Will Update Message Soon**\",\n    \"status\" : \"@{concat('<font color=\\\"#00FF00\\\">', '**', activity('ForEachFiles').Status, '**', '</font>')}\",\n    \"PipelineRunId\" : \"**@{pipeline().RunId}**\"\n}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Alert Fail",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "ForEachFiles",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": "https://prod-09.northcentralus.logic.azure.com:443/workflows/92f50de3a2d84f1a8eebf27dd593e3d7/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=ErsAYP3kMD1RDjdJR4c3vUbO9h4Rg36mNDjyKO3Qshc",
+					"body": {
+						"value": "{\n    \"pipelineName\" : \"**@{pipeline().Pipeline}**\",\n    \"dataFactoryName\":\"**@{pipeline().DataFactory}**\",\n    \"triggerTime\" :\"**@{pipeline().TriggerTime}**\",\n    \"message\" : \"**Will Update Message Soon**\",\n    \"status\" : \"@{concat('<font color=\\\"#00FF00\\\">', '**', activity('ForEachFiles').Status, '**', '</font>')}\",\n    \"PipelineRunId\" : \"**@{pipeline().RunId}**\"\n}",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
