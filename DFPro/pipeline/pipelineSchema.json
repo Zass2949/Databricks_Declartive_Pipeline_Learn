@@ -3,162 +3,6 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "loadData",
-				"type": "Copy",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
-				"dependsOn": [],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"source": {
-						"type": "DelimitedTextSource",
-						"storeSettings": {
-							"type": "AzureBlobFSReadSettings",
-							"recursive": true,
-							"enablePartitionDiscovery": false
-						},
-						"formatSettings": {
-							"type": "DelimitedTextReadSettings"
-						}
-					},
-					"sink": {
-						"type": "DelimitedTextSink",
-						"storeSettings": {
-							"type": "AzureBlobFSWriteSettings"
-						},
-						"formatSettings": {
-							"type": "DelimitedTextWriteSettings",
-							"quoteAllText": true,
-							"fileExtension": ".txt"
-						}
-					},
-					"enableStaging": false,
-					"translator": {
-						"type": "TabularTranslator",
-						"mappings": [
-							{
-								"source": {
-									"name": "location_id",
-									"type": "String",
-									"physicalType": "String"
-								},
-								"sink": {
-									"name": "location_id",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "city",
-									"type": "String",
-									"physicalType": "String"
-								},
-								"sink": {
-									"name": "city",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "state",
-									"type": "String",
-									"physicalType": "String"
-								},
-								"sink": {
-									"name": "state",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "country",
-									"type": "String",
-									"physicalType": "String"
-								},
-								"sink": {
-									"name": "country",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "latitude",
-									"type": "String",
-									"physicalType": "String"
-								},
-								"sink": {
-									"name": "latitude",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "longitude",
-									"type": "String",
-									"physicalType": "String"
-								},
-								"sink": {
-									"name": "longitude",
-									"type": "String",
-									"physicalType": "String"
-								}
-							},
-							{
-								"source": {
-									"name": "last_updated_timestamp",
-									"type": "String",
-									"physicalType": "String"
-								},
-								"sink": {
-									"name": "last_updated_timestamp",
-									"type": "String",
-									"physicalType": "String"
-								}
-							}
-						],
-						"typeConversion": true,
-						"typeConversionSettings": {
-							"allowDataTruncation": true,
-							"treatBooleanAsNumber": false
-						}
-					}
-				},
-				"inputs": [
-					{
-						"referenceName": "ds_csvDynamic",
-						"type": "DatasetReference",
-						"parameters": {
-							"p_Container": "source",
-							"p_Directory": "files",
-							"p_fileName": "locations.csv"
-						}
-					}
-				],
-				"outputs": [
-					{
-						"referenceName": "ds_csvDynamic",
-						"type": "DatasetReference",
-						"parameters": {
-							"p_Container": "sink",
-							"p_Directory": "schema",
-							"p_fileName": "trips.csv"
-						}
-					}
-				]
-			},
-			{
 				"name": "Get Metadata from dir",
 				"type": "GetMetadata",
 				"dependsOn": [],
@@ -180,6 +24,7 @@
 					],
 					"storeSettings": {
 						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {
@@ -207,7 +52,7 @@
 					"isSequential": true,
 					"activities": [
 						{
-							"name": "Copy data1",
+							"name": "data Load",
 							"type": "Copy",
 							"dependsOn": [],
 							"policy": {
@@ -557,7 +402,7 @@
 			},
 			"trips_schema": {
 				"type": "string",
-				"defaultValue": "{                         \"type\": \"TabularTranslator\",                         \"mappings\": [                             {                                 \"source\": {                                     \"name\": \"location_id\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"location_id\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"city\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"city\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"state\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"state\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"country\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"country\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"latitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"latitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"longitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"longitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"last_updated_timestamp\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"last_updated_timestamp\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             }                         ],                         \"typeConversion\": true,                         \"typeConversionSettings\": {                             \"allowDataTruncation\": true,                             \"treatBooleanAsNumber\": false                         }                     }                 },                 \"inputs\": [                     {                         \"referenceName\": \"ds_csvDynamic\",                         \"type\": \"DatasetReference\",                         \"parameters\": {                             \"p_Container\": \"source\",                             \"p_Directory\": \"files\",                             \"p_fileName\": \"locations.csv\"                         }                     }                 ],                 \"outputs\": [                     {                         \"referenceName\": \"ds_csvDynamic\",                         \"type\": \"DatasetReference\",                         \"parameters\": {                             \"p_Container\": \"sink\",                             \"p_Directory\": \"schema\",                             \"p_fileName\": \"locations.csv\"                         }                     }                 ]             }         ],         \"parameters\": {             \"customers_schema\": {                 \"type\": \"object\",                 \"defaultValue\": {                     \"type\": \"TabularTranslator\",                     \"mappings\": [                         {                             \"source\": {                                 \"name\": \"customer_id\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"customer_id\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"first_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"first_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"last_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"last_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"email\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"email\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"phone_number\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"phone_number\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"city\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"city\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"signup_date\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"signup_date\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"last_updated_timestamp\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"last_updated_timestamp\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         }                     ],                     \"typeConversion\": true,                     \"typeConversionSettings\": {                         \"allowDataTruncation\": true,                         \"treatBooleanAsNumber\": false                     }                 }"
+				"defaultValue": "{\"type\": \"TabularTranslator\",                         \"mappings\": [                             {                                 \"source\": {                                     \"name\": \"location_id\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"location_id\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"city\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"city\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"state\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"state\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"country\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"country\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"latitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"latitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"longitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"longitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"last_updated_timestamp\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"last_updated_timestamp\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             }                         ],                         \"typeConversion\": true,                         \"typeConversionSettings\": {                             \"allowDataTruncation\": true,                             \"treatBooleanAsNumber\": false                         }                     }                 },                 \"inputs\": [                     {                         \"referenceName\": \"ds_csvDynamic\",                         \"type\": \"DatasetReference\",                         \"parameters\": {                             \"p_Container\": \"source\",                             \"p_Directory\": \"files\",                             \"p_fileName\": \"locations.csv\"                         }                     }                 ],                 \"outputs\": [                     {                         \"referenceName\": \"ds_csvDynamic\",                         \"type\": \"DatasetReference\",                         \"parameters\": {                             \"p_Container\": \"sink\",                             \"p_Directory\": \"schema\",                             \"p_fileName\": \"locations.csv\"                         }                     }                 ]             }         ],         \"parameters\": {             \"customers_schema\": {                 \"type\": \"object\",                 \"defaultValue\": {                     \"type\": \"TabularTranslator\",                     \"mappings\": [                         {                             \"source\": {                                 \"name\": \"customer_id\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"customer_id\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"first_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"first_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"last_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"last_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"email\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"email\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"phone_number\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"phone_number\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"city\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"city\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"signup_date\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"signup_date\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"last_updated_timestamp\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"last_updated_timestamp\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         }                     ],                     \"typeConversion\": true,                     \"typeConversionSettings\": {                         \"allowDataTruncation\": true,                         \"treatBooleanAsNumber\": false                     }                 }"
 			}
 		},
 		"annotations": []
