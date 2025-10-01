@@ -615,6 +615,428 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/pipelineSchema')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Get Metadata from dir",
+						"type": "GetMetadata",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataset": {
+								"referenceName": "ds_files",
+								"type": "DatasetReference",
+								"parameters": {}
+							},
+							"fieldList": [
+								"childItems"
+							],
+							"storeSettings": {
+								"type": "AzureBlobFSReadSettings",
+								"recursive": true,
+								"enablePartitionDiscovery": false
+							},
+							"formatSettings": {
+								"type": "DelimitedTextReadSettings"
+							}
+						}
+					},
+					{
+						"name": "ForEachFiles",
+						"type": "ForEach",
+						"dependsOn": [
+							{
+								"activity": "Get Metadata from dir",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"userProperties": [],
+						"typeProperties": {
+							"items": {
+								"value": "@activity('Get Metadata from dir').output.childItems",
+								"type": "Expression"
+							},
+							"isSequential": true,
+							"activities": [
+								{
+									"name": "data Load",
+									"type": "Copy",
+									"dependsOn": [],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"source": {
+											"type": "DelimitedTextSource",
+											"storeSettings": {
+												"type": "AzureBlobFSReadSettings",
+												"recursive": true,
+												"enablePartitionDiscovery": false
+											},
+											"formatSettings": {
+												"type": "DelimitedTextReadSettings"
+											}
+										},
+										"sink": {
+											"type": "DelimitedTextSink",
+											"storeSettings": {
+												"type": "AzureBlobFSWriteSettings"
+											},
+											"formatSettings": {
+												"type": "DelimitedTextWriteSettings",
+												"quoteAllText": true,
+												"fileExtension": ".txt"
+											}
+										},
+										"enableStaging": false,
+										"translator": {
+											"value": "@if(equals(item().name,'customers.csv'),pipeline().parameters.customers_schema,if(equals(item().name,'drivers.csv'),pipeline().parameters.drivers_schema,pipeline().parameters.trips_schema))",
+											"type": "Expression"
+										}
+									},
+									"inputs": [
+										{
+											"referenceName": "ds_csvDynamic",
+											"type": "DatasetReference",
+											"parameters": {
+												"p_Container": "source",
+												"p_Directory": "files",
+												"p_fileName": {
+													"value": "@item().name",
+													"type": "Expression"
+												}
+											}
+										}
+									],
+									"outputs": [
+										{
+											"referenceName": "ds_csvDynamic",
+											"type": "DatasetReference",
+											"parameters": {
+												"p_Container": "sink",
+												"p_Directory": "schema",
+												"p_fileName": {
+													"value": "@item.name",
+													"type": "Expression"
+												}
+											}
+										}
+									]
+								}
+							]
+						}
+					},
+					{
+						"name": "Alert Pass",
+						"type": "WebActivity",
+						"dependsOn": [
+							{
+								"activity": "ForEachFiles",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"method": "POST",
+							"headers": {},
+							"url": "https://prod-09.northcentralus.logic.azure.com:443/workflows/92f50de3a2d84f1a8eebf27dd593e3d7/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=ErsAYP3kMD1RDjdJR4c3vUbO9h4Rg36mNDjyKO3Qshc",
+							"body": {
+								"value": "{\n    \"pipelineName\" : \"**@{pipeline().Pipeline}**\",\n    \"dataFactoryName\":\"**@{pipeline().DataFactory}**\",\n    \"triggerTime\" :\"**@{pipeline().TriggerTime}**\",\n    \"message\" : \"**Will Update Message Soon**\",\n    \"status\" : \"@{concat('<font color=\\\"#00FF00\\\">', '**', activity('ForEachFiles').Status, '**', '</font>')}\",\n    \"PipelineRunId\" : \"**@{pipeline().RunId}**\"\n}",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "Alert Fail",
+						"type": "WebActivity",
+						"dependsOn": [
+							{
+								"activity": "ForEachFiles",
+								"dependencyConditions": [
+									"Failed"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"method": "POST",
+							"headers": {},
+							"url": "https://prod-09.northcentralus.logic.azure.com:443/workflows/92f50de3a2d84f1a8eebf27dd593e3d7/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=ErsAYP3kMD1RDjdJR4c3vUbO9h4Rg36mNDjyKO3Qshc",
+							"body": {
+								"value": "{\n    \"pipelineName\" : \"**@{pipeline().Pipeline}**\",\n    \"dataFactoryName\":\"**@{pipeline().DataFactory}**\",\n    \"triggerTime\" :\"**@{pipeline().TriggerTime}**\",\n    \"message\" : \"**Will Update Message Soon**\",\n    \"status\" : \"@{concat('<font color=\\\"#00FF00\\\">', '**', activity('ForEachFiles').Status, '**', '</font>')}\",\n    \"PipelineRunId\" : \"**@{pipeline().RunId}**\"\n}",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"customers_schema": {
+						"type": "object",
+						"defaultValue": {
+							"type": "TabularTranslator",
+							"mappings": [
+								{
+									"source": {
+										"name": "customer_id",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "customer_id",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "first_name",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "first_name",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "last_name",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "last_name",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "email",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "email",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "phone_number",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "phone_number",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "city",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "city",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "signup_date",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "signup_date",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "last_updated_timestamp",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "last_updated_timestamp",
+										"type": "String",
+										"physicalType": "String"
+									}
+								}
+							],
+							"typeConversion": true,
+							"typeConversionSettings": {
+								"allowDataTruncation": true,
+								"treatBooleanAsNumber": false
+							}
+						}
+					},
+					"drivers_schema": {
+						"type": "object",
+						"defaultValue": {
+							"type": "TabularTranslator",
+							"mappings": [
+								{
+									"source": {
+										"name": "driver_id",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "driver_id",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "first_name",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "first_name",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "last_name",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "last_name",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "phone_number",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "phone_number",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "vehicle_id",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "vehicle_id",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "driver_rating",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "driver_rating",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "city",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "city",
+										"type": "String",
+										"physicalType": "String"
+									}
+								},
+								{
+									"source": {
+										"name": "last_updated_timestamp",
+										"type": "String",
+										"physicalType": "String"
+									},
+									"sink": {
+										"name": "last_updated_timestamp",
+										"type": "String",
+										"physicalType": "String"
+									}
+								}
+							],
+							"typeConversion": true,
+							"typeConversionSettings": {
+								"allowDataTruncation": true,
+								"treatBooleanAsNumber": false
+							}
+						}
+					},
+					"trips_schema": {
+						"type": "string",
+						"defaultValue": "{\"type\": \"TabularTranslator\",                         \"mappings\": [                             {                                 \"source\": {                                     \"name\": \"location_id\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"location_id\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"city\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"city\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"state\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"state\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"country\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"country\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"latitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"latitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"longitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"longitude\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             },                             {                                 \"source\": {                                     \"name\": \"last_updated_timestamp\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 },                                 \"sink\": {                                     \"name\": \"last_updated_timestamp\",                                     \"type\": \"String\",                                     \"physicalType\": \"String\"                                 }                             }                         ],                         \"typeConversion\": true,                         \"typeConversionSettings\": {                             \"allowDataTruncation\": true,                             \"treatBooleanAsNumber\": false                         }                     }                 },                 \"inputs\": [                     {                         \"referenceName\": \"ds_csvDynamic\",                         \"type\": \"DatasetReference\",                         \"parameters\": {                             \"p_Container\": \"source\",                             \"p_Directory\": \"files\",                             \"p_fileName\": \"locations.csv\"                         }                     }                 ],                 \"outputs\": [                     {                         \"referenceName\": \"ds_csvDynamic\",                         \"type\": \"DatasetReference\",                         \"parameters\": {                             \"p_Container\": \"sink\",                             \"p_Directory\": \"schema\",                             \"p_fileName\": \"locations.csv\"                         }                     }                 ]             }         ],         \"parameters\": {             \"customers_schema\": {                 \"type\": \"object\",                 \"defaultValue\": {                     \"type\": \"TabularTranslator\",                     \"mappings\": [                         {                             \"source\": {                                 \"name\": \"customer_id\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"customer_id\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"first_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"first_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"last_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"last_name\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"email\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"email\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"phone_number\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"phone_number\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"city\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"city\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"signup_date\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"signup_date\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         },                         {                             \"source\": {                                 \"name\": \"last_updated_timestamp\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             },                             \"sink\": {                                 \"name\": \"last_updated_timestamp\",                                 \"type\": \"String\",                                 \"physicalType\": \"String\"                             }                         }                     ],                     \"typeConversion\": true,                     \"typeConversionSettings\": {                         \"allowDataTruncation\": true,                         \"treatBooleanAsNumber\": false                     }                 }"
+					}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/ds_files')]",
+				"[concat(variables('factoryId'), '/datasets/ds_csvDynamic')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/restApiPipeline')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
@@ -1236,6 +1658,68 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/dataIngestion')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/pipeline1')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Execute Pipeline1",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "pipelineSchema",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {}
+						}
+					},
+					{
+						"name": "Alert Pass",
+						"type": "WebActivity",
+						"dependsOn": [
+							{
+								"activity": "Execute Pipeline1",
+								"dependencyConditions": [
+									"Failed"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"method": "POST",
+							"headers": {},
+							"url": "https://prod-09.northcentralus.logic.azure.com:443/workflows/92f50de3a2d84f1a8eebf27dd593e3d7/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=ErsAYP3kMD1RDjdJR4c3vUbO9h4Rg36mNDjyKO3Qshc",
+							"body": {
+								"value": "{\n    \"pipelineName\" : \"**@{pipeline().Pipeline}**\",\n    \"dataFactoryName\":\"**@{pipeline().DataFactory}**\",\n    \"triggerTime\" :\"**@{pipeline().TriggerTime}**\",\n    \"message\" : \"**Will Update Message Soon**\",\n    \"status\" : \"@{concat('<font color=\\\"#FF0000\\\">', '**', activity('Execute Pipeline1').Status, '**', '</font>')}\",\n    \"PipelineRunId\" : \"**@{pipeline().RunId}**\"\n}",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/pipelineSchema')]"
 			]
 		},
 		{
